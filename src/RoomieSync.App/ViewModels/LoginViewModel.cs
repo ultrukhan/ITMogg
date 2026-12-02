@@ -26,7 +26,7 @@ public sealed partial class LoginViewModel : ViewModelBase
         _navigator = navigator;
         _dialogs = dialogs;
         _toast = toast;
-        ShowDemoHint = dataOptions.SeedDemoData;
+        ShowDemoHint = dataOptions.SeedDemoData && dataOptions.Provider == DataProvider.InMemory;
         _lockTimer.Tick += (_, _) => UpdateLockout();
     }
 

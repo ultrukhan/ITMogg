@@ -5,6 +5,7 @@ using RoomieSync.Core.Abstractions.Services;
 using RoomieSync.Core.Common;
 using RoomieSync.Core.Models;
 using RoomieSync.Core.Security;
+using RoomieSync.Data.Seed;
 using RoomieSync.Services.Balances;
 using RoomieSync.Services.Expenses;
 using RoomieSync.Services.Maintenance;
@@ -315,7 +316,7 @@ public sealed class InputValidationTests
             await File.WriteAllTextAsync(malformedJsonPath, "{ not valid json ");
             var malformedBackupErr = await ThrowsDomainAsync(() => backup.RestoreBackupAsync(malformedJsonPath));
 
-            var login = await auth.LoginAsync("maya@roomiesync.app", "Demo1234!");
+            var login = await auth.LoginAsync(DemoDataSeeder.DemoAdminEmail, DemoDataSeeder.DemoPassword);
             var goodBackupPath = Path.Combine(tempDir, "good.json");
             await backup.ExportBackupAsync(login.Household!.Id, goodBackupPath);
 

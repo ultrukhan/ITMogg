@@ -418,6 +418,18 @@ FodyWeavers.xsd
 # Local History for Visual Studio Code
 .history/
 
+# Local secrets & environment configuration
+appsettings.Local.json
+appsettings.*.local.json
+appsettings.Development.json
+appsettings.Production.json
+.env
+.env.*
+*.secrets.json
+*.pfx
+*.pem
+*.key
+
 # Built Visual Studio Code Extensions
 *.vsix
 
