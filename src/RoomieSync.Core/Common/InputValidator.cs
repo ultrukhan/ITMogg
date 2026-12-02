@@ -271,6 +271,7 @@ public static class InputValidator
         if (string.IsNullOrWhiteSpace(path)
             || path.Length > MaxReceiptPathLength
             || ContainsControlChars(path)
+            || ContainsPathTraversal(path)
             || path.IndexOfAny(Path.GetInvalidPathChars()) >= 0)
             return false;
 
@@ -301,8 +302,9 @@ public static class InputValidator
         var trimmed = path.Trim();
         if (trimmed.Length > MaxReceiptPathLength
             || ContainsControlChars(trimmed)
+            || ContainsPathTraversal(trimmed)
             || trimmed.IndexOfAny(Path.GetInvalidPathChars()) >= 0)
-            throw new DomainException("File path contains invalid characters or is too long.");
+            throw new DomainException("File path contains invalid characters, traversal segments, or is too long.");
 
         var fileName = Path.GetFileName(trimmed);
         if (string.IsNullOrWhiteSpace(fileName) || fileName.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
@@ -328,6 +330,10 @@ public static class InputValidator
                && header.Length >= 3
                && header[0] == 0xFF && header[1] == 0xD8 && header[2] == 0xFF;
     }
+
+    private static bool ContainsPathTraversal(string path)
+        => path.Split(new[] { '/', '\\' }, StringSplitOptions.RemoveEmptyEntries)
+            .Any(segment => segment == "..");
 
     private static bool IsAllowedHouseholdNameChar(char ch)
         => char.IsLetterOrDigit(ch) || ch is ' ' or '-' or '_' or '\'' or '’' or '.' or ',' or '&' or '#' or '/' or '(' or ')' or '!' or '+';
