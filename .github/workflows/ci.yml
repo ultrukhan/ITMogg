@@ -48,8 +48,8 @@ jobs:
       - name: Quality Gate — Coverage Threshold & Summary
         shell: pwsh
         run: |
-          $minLine = 85.0
-          $minBranch = 80.0
+          $minLine = 95.0
+          $minBranch = 90.0
           $file = Get-ChildItem ./TestResults -Recurse -Filter "coverage.cobertura.xml" | Select-Object -First 1
           if (-not $file) {
             Write-Error "Coverage report not found."
