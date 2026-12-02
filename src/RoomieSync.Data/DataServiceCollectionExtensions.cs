@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using RoomieSync.Core.Abstractions.Repositories;
 using RoomieSync.Core.Common;
 using RoomieSync.Data.InMemory;
@@ -69,7 +70,14 @@ public static class DataServiceCollectionExtensions
     {
         services.AddSingleton<TImplementation>();
         services.AddSingleton<TService>(provider =>
-            ExceptionLoggingProxy<TService>.Create(provider.GetRequiredService<TImplementation>()));
+        {
+            var logger = provider.GetService<ILogger<TService>>();
+            Action<Exception, string> logException = logger is null
+                ? TechnicalErrorLog.Write
+                : (exception, context) => logger.LogError(exception, "Repository operation failed: {Context}", context);
+            return ExceptionLoggingProxy<TService>.Create(
+                provider.GetRequiredService<TImplementation>(), logException);
+        });
         return services;
     }
 

@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.Extensions.Logging;
 using RoomieSync.App.Localization;
 using RoomieSync.App.Services;
 using RoomieSync.App.ViewModels.Items;
@@ -100,7 +101,7 @@ public sealed partial class ShellViewModel : ViewModelBase
             try { await _notifications.CheckOverdueChoresAsync(h.Id); }
             catch (Exception ex)
             {
-                TechnicalErrorLog.Write(ex, nameof(InitializeAsync));
+                Logger.LogWarning(ex, "Could not check overdue chores for household {HouseholdId}", h.Id);
                 _toast.Show(UnexpectedErrorMessage, ToastKind.Error);
             }
         }

@@ -1,10 +1,11 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.Extensions.Logging;
 using RoomieSync.App.Localization;
 using RoomieSync.App.Services;
-using RoomieSync.Core.Common;
 using RoomieSync.Core.Abstractions.Services;
+using RoomieSync.Core.Common;
 using RoomieSync.Core.Models;
 
 namespace RoomieSync.App.ViewModels;
@@ -48,7 +49,7 @@ public sealed partial class CreateHouseholdViewModel : ViewModelBase
 		try { CanGoBack = await _households.AnyHouseholdExistsAsync(); }
 		catch (Exception ex)
 		{
-			TechnicalErrorLog.Write(ex, nameof(CheckExistingAsync));
+			Logger.LogWarning(ex, "Could not check whether a household already exists");
 			CanGoBack = true;
 			ErrorMessage = UnexpectedErrorMessage;
 		}
@@ -97,11 +98,12 @@ public sealed partial class CreateHouseholdViewModel : ViewModelBase
 		}
 		catch (DomainException ex)
 		{
+			Logger.LogWarning("Household creation rejected: {Reason}", ex.Message);
 			ErrorMessage = ex.Message;
 		}
 		catch (Exception ex)
 		{
-			TechnicalErrorLog.Write(ex, nameof(CompleteSetup));
+			Logger.LogError(ex, "Household creation failed");
 			ErrorMessage = UnexpectedErrorMessage;
 		}
 		finally

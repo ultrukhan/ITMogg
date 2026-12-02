@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using RoomieSync.Core.Abstractions.Services;
 using RoomieSync.Core.Common;
 using RoomieSync.Core.Security;
@@ -23,6 +24,8 @@ public static class ServiceCollectionExtensions
         var gemini = configuration.GetSection(GeminiOptions.Section).Get<GeminiOptions>() ?? new GeminiOptions();
         services.AddSingleton(gemini);
 
+        services.AddLogging();
+
         services.AddSingleton<IClock, SystemClock>();
         services.AddSingleton<IPasswordHasher, Pbkdf2PasswordHasher>();
         services.AddSingleton<ISessionContext, SessionContext>();
@@ -38,7 +41,9 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IReportService, ReportService>();
         services.AddLoggedSingleton<IBackupService, BackupService>();
         services.AddSingleton<IReceiptStorageService>(provider =>
-            ExceptionLoggingProxy<IReceiptStorageService>.Create(new ReceiptStorageService()));
+            ExceptionLoggingProxy<IReceiptStorageService>.Create(
+                new ReceiptStorageService(logger: provider.GetService<ILogger<ReceiptStorageService>>()),
+                CreateExceptionLogger<ReceiptStorageService>(provider)));
 
         if (gemini.UseMock || string.IsNullOrWhiteSpace(gemini.ResolveApiKey()))
             services.AddSingleton<IReceiptParser, MockReceiptParser>();
@@ -54,7 +59,16 @@ public static class ServiceCollectionExtensions
     {
         services.AddSingleton<TImplementation>();
         services.AddSingleton<TService>(provider =>
-            ExceptionLoggingProxy<TService>.Create(provider.GetRequiredService<TImplementation>()));
+            ExceptionLoggingProxy<TService>.Create(
+                provider.GetRequiredService<TImplementation>(), CreateExceptionLogger<TService>(provider)));
         return services;
+    }
+
+    private static Action<Exception, string> CreateExceptionLogger<T>(IServiceProvider provider)
+    {
+        var logger = provider.GetService<ILogger<T>>();
+        return logger is null
+            ? TechnicalErrorLog.Write
+            : (exception, context) => logger.LogError(exception, "Service operation failed: {Context}", context);
     }
 }

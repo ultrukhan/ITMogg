@@ -1,12 +1,16 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using RoomieSync.Core.Common;
 
 namespace RoomieSync.Data.Postgres;
 
 [ExcludeFromCodeCoverage]
-public sealed class DatabaseInitializer(IDbConnectionFactory factory)
+public sealed class DatabaseInitializer(IDbConnectionFactory factory, ILogger<DatabaseInitializer>? logger = null)
 {
+    private readonly ILogger _logger = logger ?? NullLogger<DatabaseInitializer>.Instance;
+
     public async Task EnsureSchemaAsync(CancellationToken ct = default)
     {
         try
@@ -21,7 +25,7 @@ public sealed class DatabaseInitializer(IDbConnectionFactory factory)
         }
         catch (Exception ex)
         {
-            TechnicalErrorLog.Write(ex, nameof(EnsureSchemaAsync));
+            _logger.LogError(ex, "Database schema initialization failed");
             throw;
         }
     }
