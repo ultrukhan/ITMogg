@@ -9,37 +9,33 @@ public class PostgresIntegrationTests
 {
     private static string? ConnectionString => Environment.GetEnvironmentVariable("ROOMIESYNC_TEST_PG");
 
-    [Fact]
+    [SkippableFact]
     public async Task Full_flow_on_postgres()
     {
-        var satisfied = string.IsNullOrEmpty(ConnectionString);
-        if (!satisfied)
+        Skip.If(string.IsNullOrEmpty(ConnectionString), "Set ROOMIESYNC_TEST_PG to run PostgreSQL integration tests.");
+
+        using var sp = TestHost.Build(settings: new()
         {
-            using var sp = TestHost.Build(settings: new()
-            {
-                ["Data:Provider"] = "Postgres",
-                ["ConnectionStrings:RoomieSync"] = ConnectionString
-            });
-            var auth = sp.GetRequiredService<IAuthService>();
-            var login = await auth.LoginAsync(DemoDataSeeder.DemoAdminEmail, DemoDataSeeder.DemoPassword);
-            var h = login.Household!.Id;
-            var plan = await sp.GetRequiredService<IBalanceService>().GetSettlementPlanAsync(h);
-            var expenses = await sp.GetRequiredService<IExpenseService>().GetExpensesAsync(h);
-            var chores = await sp.GetRequiredService<IChoreService>().GetChoresAsync(h);
-            var next = await sp.GetRequiredService<IChoreService>().ChangeStatusAsync(
-                chores.First(c => c.Status != Core.Models.ChoreStatus.Done).Id,
-                Core.Models.ChoreStatus.Done);
-            var notifications = await sp.GetRequiredService<INotificationService>().GetNotificationsAsync(login.Member!.Id);
+            ["Data:Provider"] = "Postgres",
+            ["ConnectionStrings:RoomieSync"] = ConnectionString
+        });
+        var auth = sp.GetRequiredService<IAuthService>();
+        var login = await auth.LoginAsync(DemoDataSeeder.DemoAdminEmail, DemoDataSeeder.DemoPassword);
+        var h = login.Household!.Id;
+        var plan = await sp.GetRequiredService<IBalanceService>().GetSettlementPlanAsync(h);
+        var expenses = await sp.GetRequiredService<IExpenseService>().GetExpensesAsync(h);
+        var chores = await sp.GetRequiredService<IChoreService>().GetChoresAsync(h);
+        var next = await sp.GetRequiredService<IChoreService>().ChangeStatusAsync(
+            chores.First(c => c.Status != Core.Models.ChoreStatus.Done).Id,
+            Core.Models.ChoreStatus.Done);
+        var notifications = await sp.GetRequiredService<INotificationService>().GetNotificationsAsync(login.Member!.Id);
 
-            satisfied = login.Status == LoginStatus.Success
-                && plan.Balances.Sum(b => b.Balance) == 0m
-                && plan.Balances.Any(b => b.MemberId == login.Member!.Id && b.Balance == MayaSeedBalance)
-                && expenses.Count > 0
-                && expenses.All(e => e.Amount == e.Shares.Sum(s => s.Amount))
-                && next is not null
-                && notifications.Count > 0;
-        }
-
-        Assert.True(satisfied);
+        Assert.Equal(LoginStatus.Success, login.Status);
+        Assert.Equal(0m, plan.Balances.Sum(b => b.Balance));
+        Assert.Contains(plan.Balances, b => b.MemberId == login.Member!.Id && b.Balance == MayaSeedBalance);
+        Assert.NotEmpty(expenses);
+        Assert.All(expenses, e => Assert.Equal(e.Amount, e.Shares.Sum(s => s.Amount)));
+        Assert.NotNull(next);
+        Assert.NotEmpty(notifications);
     }
 }

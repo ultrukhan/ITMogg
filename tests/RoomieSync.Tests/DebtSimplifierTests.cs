@@ -56,38 +56,70 @@ public class DebtSimplifierTests
     public void Six_members_need_at_most_five_transfers()
     {
         var sut = new DebtSimplifier();
+        var transfers = sut.Simplify(CreateSixMemberBalances());
+        Assert.True(transfers.Count <= MaxTransfersForSixMembers);
+    }
+
+    [Fact]
+    public void Six_members_balances_are_fully_settled()
+    {
+        var sut = new DebtSimplifier();
         var balances = CreateSixMemberBalances();
         var transfers = sut.Simplify(balances);
-        Assert.True(transfers.Count <= MaxTransfersForSixMembers && TransfersSettleAllBalances(balances, transfers));
+        Assert.True(TransfersSettleAllBalances(balances, transfers));
+    }
+
+    [Fact]
+    public void Cents_need_exactly_two_transfers()
+    {
+        var sut = new DebtSimplifier();
+        var transfers = sut.Simplify(CreateCentBalances());
+        Assert.Equal(ExpectedCentTransfersCount, transfers.Count);
     }
 
     [Fact]
     public void Cents_are_not_lost_to_rounding()
     {
         var sut = new DebtSimplifier();
-        var balances = new[]
-        {
-            new MemberBalance(Guid.NewGuid(), OneCentBalance),
-            new MemberBalance(Guid.NewGuid(), TwoCentsBalance),
-            new MemberBalance(Guid.NewGuid(), NegThreeCentsBalance)
-        };
+        var balances = CreateCentBalances();
         var transfers = sut.Simplify(balances);
-        Assert.True(transfers.Count == ExpectedCentTransfersCount && TransfersSettleAllBalances(balances, transfers));
+        Assert.True(TransfersSettleAllBalances(balances, transfers));
     }
 
     [Fact]
     public void Runs_well_under_500ms_for_large_input()
     {
         var sut = new DebtSimplifier();
+        var list = CreateLargeBalances();
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        sut.Simplify(list);
+        sw.Stop();
+        Assert.True(sw.ElapsedMilliseconds < MaxBalanceCalcMs);
+    }
+
+    [Fact]
+    public void Large_input_is_fully_settled()
+    {
+        var sut = new DebtSimplifier();
+        var list = CreateLargeBalances();
+        var transfers = sut.Simplify(list);
+        Assert.True(TransfersSettleAllBalances(list, transfers));
+    }
+
+    private static MemberBalance[] CreateCentBalances() =>
+    [
+        new(Guid.NewGuid(), OneCentBalance),
+        new(Guid.NewGuid(), TwoCentsBalance),
+        new(Guid.NewGuid(), NegThreeCentsBalance)
+    ];
+
+    private static List<MemberBalance> CreateLargeBalances()
+    {
         var rnd = new Random(RandomSeed);
         var list = Enumerable.Range(0, LargeSimplifyMemberCount)
             .Select(_ => new MemberBalance(Guid.NewGuid(), rnd.Next(RandomMinCents, RandomMaxCents) / CentsDivisor))
             .ToList();
-        var fix = -list.Sum(b => b.Balance);
-        list.Add(new MemberBalance(Guid.NewGuid(), fix));
-        var sw = System.Diagnostics.Stopwatch.StartNew();
-        var transfers = sut.Simplify(list);
-        sw.Stop();
-        Assert.True(sw.ElapsedMilliseconds < MaxBalanceCalcMs && TransfersSettleAllBalances(list, transfers));
+        list.Add(new MemberBalance(Guid.NewGuid(), -list.Sum(b => b.Balance)));
+        return list;
     }
 }

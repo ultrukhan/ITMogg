@@ -110,6 +110,285 @@ public sealed class FullCoverageAndNfrTests
     [Fact]
     public async Task Nfr1_DashboardLoad_With1000Expenses_Under1Second()
     {
+        var (env, householdId) = await SetupNfr1Async();
+        var sw = Stopwatch.StartNew();
+        var monthStart = new DateTime(env.Clock.Now.Year, env.Clock.Now.Month, 1);
+        await env.Expenses.GetExpensesAsync(householdId, monthStart, env.Clock.Now);
+        await env.Balances.GetBalancesAsync(householdId);
+        await env.Reports.GetPeriodSummaryAsync(householdId, monthStart, env.Clock.Now);
+        await env.Chores.GetChoresAsync(householdId);
+        sw.Stop();
+
+        Assert.True(sw.ElapsedMilliseconds < MaxDashboardLoadMs);
+    }
+
+    [Fact]
+    public async Task Nfr1_DashboardLoad_ReturnsNonEmptyExpenses()
+    {
+        var (env, householdId) = await SetupNfr1Async();
+        var monthStart = new DateTime(env.Clock.Now.Year, env.Clock.Now.Month, 1);
+        var expensesList = await env.Expenses.GetExpensesAsync(householdId, monthStart, env.Clock.Now);
+        Assert.NotEmpty(expensesList);
+    }
+
+    [Fact]
+    public async Task Nfr1_DashboardLoad_ReturnsAllMemberBalances()
+    {
+        var (env, householdId) = await SetupNfr1Async();
+        var balances = await env.Balances.GetBalancesAsync(householdId);
+        Assert.Equal(InitialHouseholdSize, balances.Count);
+    }
+
+    [Fact]
+    public async Task Nfr1_DashboardLoad_ReturnsPeriodSummary()
+    {
+        var (env, householdId) = await SetupNfr1Async();
+        var monthStart = new DateTime(env.Clock.Now.Year, env.Clock.Now.Month, 1);
+        var summary = await env.Reports.GetPeriodSummaryAsync(householdId, monthStart, env.Clock.Now);
+        Assert.NotNull(summary);
+    }
+
+    [Fact]
+    public async Task Nfr1_DashboardLoad_ReturnsChoresCollection()
+    {
+        var (env, householdId) = await SetupNfr1Async();
+        var activeChores = await env.Chores.GetChoresAsync(householdId);
+        Assert.NotNull(activeChores);
+    }
+
+    [Fact]
+    public async Task Nfr2_BalanceAndDebtSimplification_Under500Milliseconds()
+    {
+        var (env, householdId) = await SetupNfr2Async();
+        var sw = Stopwatch.StartNew();
+        await env.Balances.GetSettlementPlanAsync(householdId);
+        sw.Stop();
+
+        Assert.True(sw.ElapsedMilliseconds < MaxBalanceCalcMs);
+    }
+
+    [Fact]
+    public async Task Nfr2_BalanceAndDebtSimplification_ProducesSettlementPlan()
+    {
+        var (env, householdId) = await SetupNfr2Async();
+        var plan = await env.Balances.GetSettlementPlanAsync(householdId);
+        Assert.NotNull(plan);
+    }
+
+    [Fact]
+    public async Task Nfr3_GeminiTimeout_Is5Seconds_AndFallbackIsFast()
+    {
+        var (_, elapsedMs) = await RunSlowGeminiParseAsync();
+        Assert.True(elapsedMs < MaxFallbackMs);
+    }
+
+    [Fact]
+    public async Task Nfr3_GeminiTimeout_ThrowsTimeoutException()
+    {
+        var (caught, _) = await RunSlowGeminiParseAsync();
+        Assert.True(caught?.IsTimeout ?? false);
+    }
+
+    [Fact]
+    public async Task Nfr5_HouseholdMemberCount_Boundaries_2To6Members()
+    {
+        var env = BuildEnvironment();
+        var (h2, _) = await env.Households.CreateHouseholdAsync(new NewHouseholdRequest(
+            "MinHome", "U1", "u1@test.com", "Secret123", ["U2"]));
+        var count = (await env.Households.GetMembersAsync(h2.Id)).Count;
+        Assert.Equal(MinHouseholdSize, count);
+    }
+
+    [Fact]
+    public async Task Nfr5_HouseholdMemberCount_RejectsSingleMember()
+    {
+        var env = BuildEnvironment();
+        await Assert.ThrowsAsync<DomainException>(() =>
+            env.Households.CreateHouseholdAsync(new NewHouseholdRequest(
+                "TooSmall", "Solo", "solo@test.com", "Secret123", Array.Empty<string>())));
+    }
+
+    [Fact]
+    public async Task Nfr5_HouseholdMemberCount_RejectsSevenMembers()
+    {
+        var env = BuildEnvironment();
+        await Assert.ThrowsAsync<DomainException>(() =>
+            env.Households.CreateHouseholdAsync(new NewHouseholdRequest(
+                "TooBig", "A1", "a1@test.com", "Secret123", ["A2", "A3", "A4", "A5", "A6", "A7"])));
+    }
+
+    [Fact]
+    public async Task Nfr6_HighVolume_10000Expenses_And_5000Chores_Performance()
+    {
+        var (env, householdId) = await SetupNfr6Async();
+        var sw = Stopwatch.StartNew();
+        await env.Expenses.GetExpensesAsync(householdId, env.Clock.Now.AddDays(MonthlyQueryOffsetDays), env.Clock.Now);
+        await env.Chores.GetChoresAsync(householdId);
+        sw.Stop();
+
+        Assert.True(sw.ElapsedMilliseconds < MaxHighVolumeQueryMs);
+    }
+
+    [Fact]
+    public async Task Nfr6_HighVolume_ReturnsRecentExpenses()
+    {
+        var (env, householdId) = await SetupNfr6Async();
+        var periodExpenses = await env.Expenses.GetExpensesAsync(householdId, env.Clock.Now.AddDays(MonthlyQueryOffsetDays), env.Clock.Now);
+        Assert.NotEmpty(periodExpenses);
+    }
+
+    [Fact]
+    public async Task Nfr6_HighVolume_ReturnsAll5000Chores()
+    {
+        var (env, householdId) = await SetupNfr6Async();
+        var allChores = await env.Chores.GetChoresAsync(householdId);
+        Assert.Equal(HighVolumeChoreCount, allChores.Count);
+    }
+
+    [Fact]
+    public void Nfr7_ReceiptStorage_SupportsUpTo2Gb_AndValidatesFiles()
+    {
+        var defaultStorage = new ReceiptStorageService();
+        Assert.Equal(TwoGigabytes, defaultStorage.MaxStorageBytes);
+    }
+
+    [Fact]
+    public void Nfr7_ReceiptStorage_StartsWithZeroUsage()
+    {
+        var tempDir = CreateTempDir();
+        try
+        {
+            var storage = new ReceiptStorageService(tempDir);
+            Assert.Equal(0L, storage.GetCurrentStorageUsageBytes());
+        }
+        finally
+        {
+            if (Directory.Exists(tempDir)) Directory.Delete(tempDir, true);
+        }
+    }
+
+    [Fact]
+    public async Task Nfr7_ReceiptStorage_SavesValidJpegFile()
+    {
+        var tempDir = CreateTempDir();
+        try
+        {
+            var storage = new ReceiptStorageService(tempDir);
+            var sampleFile = Path.Combine(tempDir, "sample.jpg");
+            await File.WriteAllBytesAsync(sampleFile, JpegHeaderBytes);
+            var savedPath = await storage.SaveReceiptImageAsync(sampleFile);
+            Assert.True(File.Exists(savedPath));
+        }
+        finally
+        {
+            if (Directory.Exists(tempDir)) Directory.Delete(tempDir, true);
+        }
+    }
+
+    [Fact]
+    public async Task Nfr7_ReceiptStorage_IncreasesUsageAfterSave()
+    {
+        var tempDir = CreateTempDir();
+        try
+        {
+            var storage = new ReceiptStorageService(tempDir);
+            var sampleFile = Path.Combine(tempDir, "sample.jpg");
+            await File.WriteAllBytesAsync(sampleFile, JpegHeaderBytes);
+            await storage.SaveReceiptImageAsync(sampleFile);
+            Assert.True(storage.GetCurrentStorageUsageBytes() > 0L);
+        }
+        finally
+        {
+            if (Directory.Exists(tempDir)) Directory.Delete(tempDir, true);
+        }
+    }
+
+    [Fact]
+    public async Task Nfr7_ReceiptStorage_RejectsEmptyPath()
+    {
+        var tempDir = CreateTempDir();
+        try
+        {
+            var storage = new ReceiptStorageService(tempDir);
+            await Assert.ThrowsAsync<DomainException>(() => storage.SaveReceiptImageAsync(""));
+        }
+        finally
+        {
+            if (Directory.Exists(tempDir)) Directory.Delete(tempDir, true);
+        }
+    }
+
+    [Fact]
+    public async Task Nfr7_ReceiptStorage_RejectsMissingFile()
+    {
+        var tempDir = CreateTempDir();
+        try
+        {
+            var storage = new ReceiptStorageService(tempDir);
+            await Assert.ThrowsAsync<DomainException>(() => storage.SaveReceiptImageAsync(Path.Combine(tempDir, "missing.png")));
+        }
+        finally
+        {
+            if (Directory.Exists(tempDir)) Directory.Delete(tempDir, true);
+        }
+    }
+
+    [Fact]
+    public async Task Nfr7_ReceiptStorage_RejectsDisallowedExtension()
+    {
+        var tempDir = CreateTempDir();
+        try
+        {
+            var storage = new ReceiptStorageService(tempDir);
+            var badExtFile = Path.Combine(tempDir, "virus.exe");
+            await File.WriteAllBytesAsync(badExtFile, DummyImageBytes);
+            await Assert.ThrowsAsync<DomainException>(() => storage.SaveReceiptImageAsync(badExtFile));
+        }
+        finally
+        {
+            if (Directory.Exists(tempDir)) Directory.Delete(tempDir, true);
+        }
+    }
+
+    [Fact]
+    public async Task NfrSecurity_PasswordHashing_And_60SecLockoutAfter3FailedAttempts()
+    {
+        var env = await SetupLockedSecurityAccountAsync();
+        var r3 = await env.Auth.LoginAsync("sec@test.com", "Wrong3");
+        Assert.Equal(LoginStatus.LockedOut, r3.Status);
+    }
+
+    [Fact]
+    public async Task NfrSecurity_PasswordIsStoredHashed()
+    {
+        var env = BuildEnvironment();
+        var (_, admin) = await env.Households.CreateHouseholdAsync(
+            new NewHouseholdRequest("SecHome", "Admin", "sec@test.com", "MyStrongPass1!", ["User2"]));
+        var acc = await env.AccountRepo.GetByMemberIdAsync(admin.Id);
+        Assert.NotEqual("MyStrongPass1!", acc!.PasswordHash);
+    }
+
+    [Fact]
+    public async Task NfrSecurity_ValidPasswordRejectedWhileLockedOut()
+    {
+        var env = await SetupLockedSecurityAccountAsync();
+        await env.Auth.LoginAsync("sec@test.com", "Wrong3");
+        var rLocked = await env.Auth.LoginAsync("sec@test.com", "MyStrongPass1!");
+        Assert.Equal(LoginStatus.LockedOut, rLocked.Status);
+    }
+
+    [Fact]
+    public async Task NfrSecurity_LoginSucceedsAfter60SecondLockoutExpires()
+    {
+        var env = await SetupLockedSecurityAccountAsync();
+        await env.Auth.LoginAsync("sec@test.com", "Wrong3");
+        env.Clock.Advance(LockoutWait61Sec);
+        var rSuccess = await env.Auth.LoginAsync("sec@test.com", "MyStrongPass1!");
+        Assert.Equal(LoginStatus.Success, rSuccess.Status);
+    }
+
+    private static async Task<(TestEnv Env, Guid HouseholdId)> SetupNfr1Async()
+    {
         var env = BuildEnvironment();
         var (h, _) = await env.Households.CreateHouseholdAsync(
             new NewHouseholdRequest("NFR1 Home", "Nazar", "nazar@lnu.edu.ua", "Secret123", ["Olena", "Taras"]));
@@ -122,25 +401,10 @@ public sealed class FullCoverageAndNfrTests
                 $"Expense #{i}", PartialSettlementAmount + (i % ExpenseAmountStepMod), env.Clock.Now.AddDays(-(i % ExpenseDayStepMod)),
                 (ExpenseCategory)(i % ExpenseCategoryMod), members[i % members.Count].Id, EqualSplit, shares));
         }
-
-        var sw = Stopwatch.StartNew();
-        var monthStart = new DateTime(env.Clock.Now.Year, env.Clock.Now.Month, 1);
-        var expensesList = await env.Expenses.GetExpensesAsync(h.Id, monthStart, env.Clock.Now);
-        var balances = await env.Balances.GetBalancesAsync(h.Id);
-        var summary = await env.Reports.GetPeriodSummaryAsync(h.Id, monthStart, env.Clock.Now);
-        var activeChores = await env.Chores.GetChoresAsync(h.Id);
-        sw.Stop();
-
-        Assert.True(
-            expensesList.Count > 0
-            && balances.Count == InitialHouseholdSize
-            && summary is not null
-            && activeChores is not null
-            && sw.ElapsedMilliseconds < MaxDashboardLoadMs);
+        return (env, h.Id);
     }
 
-    [Fact]
-    public async Task Nfr2_BalanceAndDebtSimplification_Under500Milliseconds()
+    private static async Task<(TestEnv Env, Guid HouseholdId)> SetupNfr2Async()
     {
         var env = BuildEnvironment();
         var (h, _) = await env.Households.CreateHouseholdAsync(
@@ -155,16 +419,10 @@ public sealed class FullCoverageAndNfrTests
                 $"Item {i}", BalancePerfExpenseAmount, env.Clock.Now, ExpenseCategory.Groceries,
                 members[i % members.Count].Id, EqualSplit, shares));
         }
-
-        var sw = Stopwatch.StartNew();
-        var plan = await env.Balances.GetSettlementPlanAsync(h.Id);
-        sw.Stop();
-
-        Assert.True(plan is not null && sw.ElapsedMilliseconds < MaxBalanceCalcMs);
+        return (env, h.Id);
     }
 
-    [Fact]
-    public async Task Nfr3_GeminiTimeout_Is5Seconds_AndFallbackIsFast()
+    private static async Task<(ReceiptParseException? Exception, long ElapsedMs)> RunSlowGeminiParseAsync()
     {
         var options = new GeminiOptions { ApiKey = "test-key", TimeoutSeconds = GeminiTimeoutSec, UseMock = false };
         var slowHandler = new FakeHttpMessageHandler(async (_, ct) =>
@@ -187,31 +445,10 @@ public sealed class FullCoverageAndNfrTests
             caught = ex;
         }
         sw.Stop();
-
-        Assert.True(caught is not null && caught.IsTimeout && sw.ElapsedMilliseconds < MaxFallbackMs);
+        return (caught, sw.ElapsedMilliseconds);
     }
 
-    [Fact]
-    public async Task Nfr5_HouseholdMemberCount_Boundaries_2To6Members()
-    {
-        var env = BuildEnvironment();
-        var smallErr = await CaptureExceptionTypeAsync(() =>
-            env.Households.CreateHouseholdAsync(new NewHouseholdRequest(
-                "TooSmall", "Solo", "solo@test.com", "Secret123", Array.Empty<string>())));
-
-        var bigErr = await CaptureExceptionTypeAsync(() =>
-            env.Households.CreateHouseholdAsync(new NewHouseholdRequest(
-                "TooBig", "A1", "a1@test.com", "Secret123", ["A2", "A3", "A4", "A5", "A6", "A7"])));
-
-        var (h2, _) = await env.Households.CreateHouseholdAsync(new NewHouseholdRequest(
-            "MinHome", "U1", "u1@test.com", "Secret123", ["U2"]));
-        var count = (await env.Households.GetMembersAsync(h2.Id)).Count;
-
-        Assert.True(smallErr == typeof(DomainException) && bigErr == typeof(DomainException) && count == MinHouseholdSize);
-    }
-
-    [Fact]
-    public async Task Nfr6_HighVolume_10000Expenses_And_5000Chores_Performance()
+    private static async Task<(TestEnv Env, Guid HouseholdId)> SetupNfr6Async()
     {
         var env = BuildEnvironment();
         var (h, admin) = await env.Households.CreateHouseholdAsync(
@@ -245,82 +482,24 @@ public sealed class FullCoverageAndNfrTests
                 CompletedAt = env.Clock.Now
             });
         }
-
-        var sw = Stopwatch.StartNew();
-        var periodExpenses = await env.Expenses.GetExpensesAsync(h.Id, env.Clock.Now.AddDays(MonthlyQueryOffsetDays), env.Clock.Now);
-        var allChores = await env.Chores.GetChoresAsync(h.Id);
-        sw.Stop();
-
-        Assert.True(
-            periodExpenses.Count > 0
-            && allChores.Count == HighVolumeChoreCount
-            && sw.ElapsedMilliseconds < MaxHighVolumeQueryMs);
+        return (env, h.Id);
     }
 
-    [Fact]
-    public async Task Nfr7_ReceiptStorage_SupportsUpTo2Gb_AndValidatesFiles()
+    private static string CreateTempDir()
     {
-        var tempDir = Path.Combine(Path.GetTempPath(), "RoomieSyncTests_" + Guid.NewGuid().ToString("N"));
-        try
-        {
-            var defaultStorage = new ReceiptStorageService();
-            var storage = new ReceiptStorageService(tempDir);
-            var maxBytes = storage.MaxStorageBytes;
-            var initialBytes = storage.GetCurrentStorageUsageBytes();
-
-            Directory.CreateDirectory(tempDir);
-            var sampleFile = Path.Combine(tempDir, "sample.jpg");
-            await File.WriteAllBytesAsync(sampleFile, JpegHeaderBytes);
-
-            var savedPath = await storage.SaveReceiptImageAsync(sampleFile);
-            var fileSaved = File.Exists(savedPath);
-            var afterBytes = storage.GetCurrentStorageUsageBytes();
-
-            var emptyErr = await CaptureExceptionTypeAsync(() => storage.SaveReceiptImageAsync(""));
-            var missingErr = await CaptureExceptionTypeAsync(() => storage.SaveReceiptImageAsync(Path.Combine(tempDir, "missing.png")));
-
-            var badExtFile = Path.Combine(tempDir, "virus.exe");
-            await File.WriteAllBytesAsync(badExtFile, DummyImageBytes);
-            var badExtErr = await CaptureExceptionTypeAsync(() => storage.SaveReceiptImageAsync(badExtFile));
-
-            Assert.True(
-                defaultStorage.MaxStorageBytes == TwoGigabytes
-                && maxBytes == TwoGigabytes
-                && initialBytes == 0L
-                && fileSaved
-                && afterBytes > 0L
-                && emptyErr is not null
-                && missingErr is not null
-                && badExtErr is not null);
-        }
-        finally
-        {
-            if (Directory.Exists(tempDir)) Directory.Delete(tempDir, true);
-        }
+        var dir = Path.Combine(Path.GetTempPath(), "RoomieSyncTests_" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        return dir;
     }
 
-    [Fact]
-    public async Task NfrSecurity_PasswordHashing_And_60SecLockoutAfter3FailedAttempts()
+    private static async Task<TestEnv> SetupLockedSecurityAccountAsync()
     {
         var env = BuildEnvironment();
-        var (_, admin) = await env.Households.CreateHouseholdAsync(
+        await env.Households.CreateHouseholdAsync(
             new NewHouseholdRequest("SecHome", "Admin", "sec@test.com", "MyStrongPass1!", ["User2"]));
-
-        var acc = await env.AccountRepo.GetByMemberIdAsync(admin.Id);
         await env.Auth.LoginAsync("sec@test.com", "Wrong1");
         await env.Auth.LoginAsync("sec@test.com", "Wrong2");
-        var r3 = await env.Auth.LoginAsync("sec@test.com", "Wrong3");
-        var rLocked = await env.Auth.LoginAsync("sec@test.com", "MyStrongPass1!");
-
-        env.Clock.Advance(LockoutWait61Sec);
-        var rSuccess = await env.Auth.LoginAsync("sec@test.com", "MyStrongPass1!");
-
-        Assert.True(
-            acc is not null
-            && acc.PasswordHash != "MyStrongPass1!"
-            && r3.Status == LoginStatus.LockedOut
-            && rLocked.Status == LoginStatus.LockedOut
-            && rSuccess.Status == LoginStatus.Success);
+        return env;
     }
 
     [Fact]

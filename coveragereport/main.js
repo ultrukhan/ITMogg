@@ -300,9 +300,12 @@ var assemblies = [
       { "name": "RoomieSync.Core.Abstractions.Services.SettlementActionResult", "rp": "RoomieSync.Core_SettlementActionResult.html", "cl": 1, "ucl": 0, "cal": 1, "tl": 196, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "RoomieSync.Core.Abstractions.Services.ShareInput", "rp": "RoomieSync.Core_ShareInput.html", "cl": 1, "ucl": 0, "cal": 1, "tl": 196, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "RoomieSync.Core.Common.DomainException", "rp": "RoomieSync.Core_DomainException.html", "cl": 1, "ucl": 0, "cal": 1, "tl": 22, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Core.Common.ExceptionLoggingProxy\u003CT\u003E", "rp": "RoomieSync.Core_ExceptionLoggingProxy_1.html", "cl": 32, "ucl": 0, "cal": 32, "tl": 71, "cb": 18, "tb": 20, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Core.Common.InputValidator", "rp": "RoomieSync.Core_InputValidator.html", "cl": 171, "ucl": 10, "cal": 181, "tl": 352, "cb": 191, "tb": 238, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "RoomieSync.Core.Common.Money", "rp": "RoomieSync.Core_Money.html", "cl": 3, "ucl": 0, "cal": 3, "tl": 58, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Core.Common.MoneyFormat", "rp": "RoomieSync.Core_MoneyFormat.html", "cl": 33, "ucl": 0, "cal": 33, "tl": 58, "cb": 12, "tb": 12, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Core.Common.MoneyFormat", "rp": "RoomieSync.Core_MoneyFormat.html", "cl": 24, "ucl": 0, "cal": 24, "tl": 58, "cb": 12, "tb": 12, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "RoomieSync.Core.Common.SystemClock", "rp": "RoomieSync.Core_SystemClock.html", "cl": 1, "ucl": 0, "cal": 1, "tl": 8, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Core.Common.TechnicalErrorLog", "rp": "RoomieSync.Core_TechnicalErrorLog.html", "cl": 3, "ucl": 0, "cal": 3, "tl": 71, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "RoomieSync.Core.Common.ValidationResult", "rp": "RoomieSync.Core_ValidationResult.html", "cl": 9, "ucl": 0, "cal": 9, "tl": 22, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "RoomieSync.Core.Models.CategorySpendSummary", "rp": "RoomieSync.Core_CategorySpendSummary.html", "cl": 1, "ucl": 0, "cal": 1, "tl": 32, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "RoomieSync.Core.Models.Chore", "rp": "RoomieSync.Core_Chore.html", "cl": 10, "ucl": 0, "cal": 10, "tl": 16, "cb": 4, "tb": 4, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
@@ -311,7 +314,7 @@ var assemblies = [
       { "name": "RoomieSync.Core.Models.Household", "rp": "RoomieSync.Core_Household.html", "cl": 4, "ucl": 0, "cal": 4, "tl": 12, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "RoomieSync.Core.Models.HouseholdBackupPackage", "rp": "RoomieSync.Core_HouseholdBackupPackage.html", "cl": 9, "ucl": 0, "cal": 9, "tl": 32, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "RoomieSync.Core.Models.HouseholdReportSummary", "rp": "RoomieSync.Core_HouseholdReportSummary.html", "cl": 8, "ucl": 0, "cal": 8, "tl": 32, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Core.Models.Member", "rp": "RoomieSync.Core_Member.html", "cl": 20, "ucl": 0, "cal": 20, "tl": 33, "cb": 6, "tb": 6, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Core.Models.Member", "rp": "RoomieSync.Core_Member.html", "cl": 18, "ucl": 0, "cal": 18, "tl": 33, "cb": 6, "tb": 6, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "RoomieSync.Core.Models.MemberBalance", "rp": "RoomieSync.Core_MemberBalance.html", "cl": 1, "ucl": 0, "cal": 1, "tl": 25, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "RoomieSync.Core.Models.MemberSpendSummary", "rp": "RoomieSync.Core_MemberSpendSummary.html", "cl": 2, "ucl": 0, "cal": 2, "tl": 32, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "RoomieSync.Core.Models.MonthlySpendSummary", "rp": "RoomieSync.Core_MonthlySpendSummary.html", "cl": 1, "ucl": 0, "cal": 1, "tl": 32, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
@@ -322,48 +325,52 @@ var assemblies = [
       { "name": "RoomieSync.Core.Models.SettlementPlan", "rp": "RoomieSync.Core_SettlementPlan.html", "cl": 7, "ucl": 0, "cal": 7, "tl": 25, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "RoomieSync.Core.Models.Transfer", "rp": "RoomieSync.Core_Transfer.html", "cl": 1, "ucl": 0, "cal": 1, "tl": 25, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "RoomieSync.Core.Models.UserAccount", "rp": "RoomieSync.Core_UserAccount.html", "cl": 7, "ucl": 0, "cal": 7, "tl": 12, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Core.Security.Pbkdf2PasswordHasher", "rp": "RoomieSync.Core_Pbkdf2PasswordHasher.html", "cl": 13, "ucl": 0, "cal": 13, "tl": 28, "cb": 6, "tb": 6, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Core.Security.Pbkdf2PasswordHasher", "rp": "RoomieSync.Core_Pbkdf2PasswordHasher.html", "cl": 15, "ucl": 0, "cal": 15, "tl": 38, "cb": 18, "tb": 20, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
     ]},
   {
     "name": "RoomieSync.Data",
     "classes": [
-      { "name": "RoomieSync.Data.DataOptions", "rp": "RoomieSync.Data_DataOptions.html", "cl": 2, "ucl": 0, "cal": 2, "tl": 74, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Data.DataServiceCollectionExtensions", "rp": "RoomieSync.Data_DataServiceCollectionExtensions.html", "cl": 38, "ucl": 0, "cal": 38, "tl": 74, "cb": 10, "tb": 10, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Data.InMemory.InMemoryChoreRepository", "rp": "RoomieSync.Data_InMemoryChoreRepository.html", "cl": 27, "ucl": 0, "cal": 27, "tl": 324, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Data.DataOptions", "rp": "RoomieSync.Data_DataOptions.html", "cl": 3, "ucl": 0, "cal": 3, "tl": 105, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Data.DataServiceCollectionExtensions", "rp": "RoomieSync.Data_DataServiceCollectionExtensions.html", "cl": 46, "ucl": 0, "cal": 46, "tl": 105, "cb": 15, "tb": 16, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Data.InMemory.InMemoryChoreRepository", "rp": "RoomieSync.Data_InMemoryChoreRepository.html", "cl": 17, "ucl": 0, "cal": 17, "tl": 324, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "RoomieSync.Data.InMemory.InMemoryDataStore", "rp": "RoomieSync.Data_InMemoryDataStore.html", "cl": 82, "ucl": 0, "cal": 82, "tl": 97, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Data.InMemory.InMemoryExpenseRepository", "rp": "RoomieSync.Data_InMemoryExpenseRepository.html", "cl": 31, "ucl": 0, "cal": 31, "tl": 324, "cb": 10, "tb": 10, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Data.InMemory.InMemoryHouseholdRepository", "rp": "RoomieSync.Data_InMemoryHouseholdRepository.html", "cl": 31, "ucl": 0, "cal": 31, "tl": 324, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Data.InMemory.InMemoryMemberRepository", "rp": "RoomieSync.Data_InMemoryMemberRepository.html", "cl": 25, "ucl": 0, "cal": 25, "tl": 324, "cb": 6, "tb": 6, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Data.InMemory.InMemoryNotificationRepository", "rp": "RoomieSync.Data_InMemoryNotificationRepository.html", "cl": 18, "ucl": 0, "cal": 18, "tl": 324, "cb": 4, "tb": 4, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Data.InMemory.InMemoryReportRepository", "rp": "RoomieSync.Data_InMemoryReportRepository.html", "cl": 49, "ucl": 0, "cal": 49, "tl": 324, "cb": 24, "tb": 24, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Data.InMemory.InMemorySettlementRepository", "rp": "RoomieSync.Data_InMemorySettlementRepository.html", "cl": 12, "ucl": 0, "cal": 12, "tl": 324, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Data.InMemory.InMemoryUserAccountRepository", "rp": "RoomieSync.Data_InMemoryUserAccountRepository.html", "cl": 34, "ucl": 0, "cal": 34, "tl": 324, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Data.Postgres.DbExtensions", "rp": "RoomieSync.Data_DbExtensions.html", "cl": 5, "ucl": 0, "cal": 5, "tl": 45, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Data.Postgres.NpgsqlConnectionFactory", "rp": "RoomieSync.Data_NpgsqlConnectionFactory.html", "cl": 7, "ucl": 0, "cal": 7, "tl": 45, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Data.Seed.DemoDataSeeder", "rp": "RoomieSync.Data_DemoDataSeeder.html", "cl": 148, "ucl": 0, "cal": 148, "tl": 180, "cb": 32, "tb": 32, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Data.InMemory.InMemoryExpenseRepository", "rp": "RoomieSync.Data_InMemoryExpenseRepository.html", "cl": 21, "ucl": 0, "cal": 21, "tl": 324, "cb": 10, "tb": 10, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Data.InMemory.InMemoryHouseholdRepository", "rp": "RoomieSync.Data_InMemoryHouseholdRepository.html", "cl": 21, "ucl": 0, "cal": 21, "tl": 324, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Data.InMemory.InMemoryMemberRepository", "rp": "RoomieSync.Data_InMemoryMemberRepository.html", "cl": 17, "ucl": 0, "cal": 17, "tl": 324, "cb": 6, "tb": 6, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Data.InMemory.InMemoryNotificationRepository", "rp": "RoomieSync.Data_InMemoryNotificationRepository.html", "cl": 12, "ucl": 0, "cal": 12, "tl": 324, "cb": 4, "tb": 4, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Data.InMemory.InMemoryReportRepository", "rp": "RoomieSync.Data_InMemoryReportRepository.html", "cl": 43, "ucl": 0, "cal": 43, "tl": 324, "cb": 24, "tb": 24, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Data.InMemory.InMemorySettlementRepository", "rp": "RoomieSync.Data_InMemorySettlementRepository.html", "cl": 8, "ucl": 0, "cal": 8, "tl": 324, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Data.InMemory.InMemoryUserAccountRepository", "rp": "RoomieSync.Data_InMemoryUserAccountRepository.html", "cl": 24, "ucl": 0, "cal": 24, "tl": 324, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Data.Postgres.DbExtensions", "rp": "RoomieSync.Data_DbExtensions.html", "cl": 3, "ucl": 0, "cal": 3, "tl": 45, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Data.Postgres.NpgsqlConnectionFactory", "rp": "RoomieSync.Data_NpgsqlConnectionFactory.html", "cl": 6, "ucl": 0, "cal": 6, "tl": 45, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Data.Seed.DemoDataSeeder", "rp": "RoomieSync.Data_DemoDataSeeder.html", "cl": 144, "ucl": 0, "cal": 144, "tl": 192, "cb": 33, "tb": 38, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
     ]},
   {
     "name": "RoomieSync.Services",
     "classes": [
-      { "name": "RoomieSync.Services.Auth.AuthService", "rp": "RoomieSync.Services_AuthService.html", "cl": 133, "ucl": 0, "cal": 133, "tl": 201, "cb": 80, "tb": 80, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Services.Auth.SessionContext", "rp": "RoomieSync.Services_SessionContext.html", "cl": 22, "ucl": 0, "cal": 22, "tl": 40, "cb": 16, "tb": 16, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Services.Balances.BalanceService", "rp": "RoomieSync.Services_BalanceService.html", "cl": 108, "ucl": 0, "cal": 108, "tl": 150, "cb": 46, "tb": 46, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Services.Balances.DebtSimplifier", "rp": "RoomieSync.Services_DebtSimplifier.html", "cl": 23, "ucl": 0, "cal": 23, "tl": 36, "cb": 14, "tb": 14, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Services.Chores.ChoreService", "rp": "RoomieSync.Services_ChoreService.html", "cl": 76, "ucl": 0, "cal": 76, "tl": 104, "cb": 40, "tb": 40, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Services.Expenses.ExpenseService", "rp": "RoomieSync.Services_ExpenseService.html", "cl": 103, "ucl": 0, "cal": 103, "tl": 143, "cb": 54, "tb": 54, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Services.Expenses.SplitCalculator", "rp": "RoomieSync.Services_SplitCalculator.html", "cl": 27, "ucl": 0, "cal": 27, "tl": 46, "cb": 12, "tb": 12, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Services.Export.ExportService", "rp": "RoomieSync.Services_ExportService.html", "cl": 44, "ucl": 0, "cal": 44, "tl": 65, "cb": 14, "tb": 14, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Services.Export.SimplePdfWriter", "rp": "RoomieSync.Services_SimplePdfWriter.html", "cl": 174, "ucl": 0, "cal": 174, "tl": 230, "cb": 34, "tb": 34, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Services.Households.HouseholdService", "rp": "RoomieSync.Services_HouseholdService.html", "cl": 156, "ucl": 0, "cal": 156, "tl": 231, "cb": 74, "tb": 74, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Services.Maintenance.BackupService", "rp": "RoomieSync.Services_BackupService.html", "cl": 80, "ucl": 0, "cal": 80, "tl": 161, "cb": 28, "tb": 28, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Services.Maintenance.ReceiptStorageService", "rp": "RoomieSync.Services_ReceiptStorageService.html", "cl": 33, "ucl": 0, "cal": 33, "tl": 161, "cb": 16, "tb": 16, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Services.Notifications.NotificationService", "rp": "RoomieSync.Services_NotificationService.html", "cl": 46, "ucl": 0, "cal": 46, "tl": 66, "cb": 22, "tb": 22, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Services.Receipts.GeminiOptions", "rp": "RoomieSync.Services_GeminiOptions.html", "cl": 5, "ucl": 0, "cal": 5, "tl": 17, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Services.Receipts.GeminiReceiptParser", "rp": "RoomieSync.Services_GeminiReceiptParser.html", "cl": 61, "ucl": 0, "cal": 61, "tl": 89, "cb": 38, "tb": 38, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Services.Receipts.MockReceiptParser", "rp": "RoomieSync.Services_MockReceiptParser.html", "cl": 29, "ucl": 0, "cal": 29, "tl": 40, "cb": 8, "tb": 8, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Services.Receipts.ReceiptValidationService", "rp": "RoomieSync.Services_ReceiptValidationService.html", "cl": 16, "ucl": 0, "cal": 16, "tl": 26, "cb": 22, "tb": 22, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Services.Reports.ReportService", "rp": "RoomieSync.Services_ReportService.html", "cl": 19, "ucl": 0, "cal": 19, "tl": 30, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "RoomieSync.Services.ServiceCollectionExtensions", "rp": "RoomieSync.Services_ServiceCollectionExtensions.html", "cl": 23, "ucl": 0, "cal": 23, "tl": 49, "cb": 6, "tb": 6, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Services.Auth.AuthService", "rp": "RoomieSync.Services_AuthService.html", "cl": 131, "ucl": 0, "cal": 131, "tl": 236, "cb": 74, "tb": 74, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Services.Auth.SessionContext", "rp": "RoomieSync.Services_SessionContext.html", "cl": 23, "ucl": 0, "cal": 23, "tl": 47, "cb": 19, "tb": 20, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Services.Balances.BalanceService", "rp": "RoomieSync.Services_BalanceService.html", "cl": 120, "ucl": 1, "cal": 121, "tl": 200, "cb": 48, "tb": 52, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Services.Balances.DebtSimplifier", "rp": "RoomieSync.Services_DebtSimplifier.html", "cl": 22, "ucl": 0, "cal": 22, "tl": 42, "cb": 18, "tb": 18, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Services.Chores.ChoreService", "rp": "RoomieSync.Services_ChoreService.html", "cl": 108, "ucl": 5, "cal": 113, "tl": 177, "cb": 58, "tb": 66, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Services.Expenses.ExpenseService", "rp": "RoomieSync.Services_ExpenseService.html", "cl": 170, "ucl": 2, "cal": 172, "tl": 277, "cb": 104, "tb": 112, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Services.Expenses.SplitCalculator", "rp": "RoomieSync.Services_SplitCalculator.html", "cl": 24, "ucl": 0, "cal": 24, "tl": 51, "cb": 20, "tb": 22, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Services.Export.ExportService", "rp": "RoomieSync.Services_ExportService.html", "cl": 76, "ucl": 7, "cal": 83, "tl": 141, "cb": 47, "tb": 72, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Services.Export.SimplePdfWriter", "rp": "RoomieSync.Services_SimplePdfWriter.html", "cl": 148, "ucl": 0, "cal": 148, "tl": 230, "cb": 32, "tb": 32, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Services.Households.HouseholdService", "rp": "RoomieSync.Services_HouseholdService.html", "cl": 150, "ucl": 0, "cal": 150, "tl": 241, "cb": 52, "tb": 52, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Services.Logging.LogSanitizer", "rp": "RoomieSync.Services_LogSanitizer.html", "cl": 13, "ucl": 0, "cal": 13, "tl": 92, "cb": 8, "tb": 10, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Services.Maintenance.BackupService", "rp": "RoomieSync.Services_BackupService.html", "cl": 143, "ucl": 14, "cal": 157, "tl": 335, "cb": 95, "tb": 146, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Services.Maintenance.ReceiptStorageService", "rp": "RoomieSync.Services_ReceiptStorageService.html", "cl": 47, "ucl": 2, "cal": 49, "tl": 335, "cb": 28, "tb": 30, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Services.Notifications.NotificationService", "rp": "RoomieSync.Services_NotificationService.html", "cl": 50, "ucl": 1, "cal": 51, "tl": 83, "cb": 25, "tb": 26, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Services.Receipts.GeminiOptions", "rp": "RoomieSync.Services_GeminiOptions.html", "cl": 13, "ucl": 0, "cal": 13, "tl": 31, "cb": 11, "tb": 12, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Services.Receipts.GeminiReceiptParser", "rp": "RoomieSync.Services_GeminiReceiptParser.html", "cl": 73, "ucl": 0, "cal": 73, "tl": 118, "cb": 40, "tb": 40, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Services.Receipts.MockReceiptParser", "rp": "RoomieSync.Services_MockReceiptParser.html", "cl": 34, "ucl": 0, "cal": 34, "tl": 54, "cb": 10, "tb": 10, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Services.Receipts.ReceiptValidationService", "rp": "RoomieSync.Services_ReceiptValidationService.html", "cl": 28, "ucl": 3, "cal": 31, "tl": 51, "cb": 38, "tb": 42, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Services.Reports.ReportService", "rp": "RoomieSync.Services_ReportService.html", "cl": 23, "ucl": 0, "cal": 23, "tl": 37, "cb": 8, "tb": 8, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "RoomieSync.Services.ServiceCollectionExtensions", "rp": "RoomieSync.Services_ServiceCollectionExtensions.html", "cl": 34, "ucl": 0, "cal": 34, "tl": 74, "cb": 7, "tb": 8, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "System.Text.RegularExpressions.Generated", "rp": "RoomieSync.Services_Generated.html", "cl": 105, "ucl": 30, "cal": 135, "tl": 442, "cb": 43, "tb": 80, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "System.Text.RegularExpressions.Generated.\u003CRegexGenerator_g\u003EFC45F6489C9BBF64737610F74F18E57D4A8C91234F7573CC64A7B2358C89236D9__ConnectionPasswordRegex_0", "rp": "RoomieSync.Services__RegexGenerator_g_FC45F6489C9BB2358C89236D9__ConnectionPasswordRegex_0.html", "cl": 66, "ucl": 24, "cal": 90, "tl": 309, "cb": 31, "tb": 60, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "System.Text.RegularExpressions.Generated.\u003CRegexGenerator_g\u003EFC45F6489C9BBF64737610F74F18E57D4A8C91234F7573CC64A7B2358C89236D9__GoogleApiKeyRegex_1", "rp": "RoomieSync.Services__RegexGenerator_g_FC45F6489C9BCC64A7B2358C89236D9__GoogleApiKeyRegex_1.html", "cl": 35, "ucl": 6, "cal": 41, "tl": 421, "cb": 11, "tb": 18, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
     ]},
 ];
 
@@ -378,73 +385,145 @@ var riskHotspotMetrics = [
 
 var riskHotspots = [
   {
-    "assembly": "RoomieSync.Services", "class": "RoomieSync.Services.Auth.AuthService", "reportPath": "RoomieSync.Services_AuthService.html", "methodName": "LoginAsync()", "methodShortName": "LoginAsync()", "fileIndex": 0, "line": 38,
+    "assembly": "RoomieSync.Services", "class": "RoomieSync.Services.Maintenance.BackupService", "reportPath": "RoomieSync.Services_BackupService.html", "methodName": "ValidateBackupPackage(RoomieSync.Core.Models.HouseholdBackupPackage)", "methodShortName": "ValidateBackupPackage(...)", "fileIndex": 0, "line": 154,
+    "metrics": [
+      { "value": 195, "exceeded": true },
+      { "value": 112, "exceeded": true },
+    ]},
+  {
+    "assembly": "RoomieSync.Services", "class": "System.Text.RegularExpressions.Generated", "reportPath": "RoomieSync.Services_Generated.html", "methodName": "TryMatchAtCurrentPosition(System.ReadOnlySpan\u00601\u003CSystem.Char\u003E)", "methodShortName": "TryMatchAtCurrentPosition(...)", "fileIndex": 0, "line": 165,
+    "metrics": [
+      { "value": 86, "exceeded": true },
+      { "value": 38, "exceeded": true },
+    ]},
+  {
+    "assembly": "RoomieSync.Services", "class": "System.Text.RegularExpressions.Generated.\u003CRegexGenerator_g\u003EFC45F6489C9BBF64737610F74F18E57D4A8C91234F7573CC64A7B2358C89236D9__ConnectionPasswordRegex_0", "reportPath": "RoomieSync.Services__RegexGenerator_g_FC45F6489C9BB2358C89236D9__ConnectionPasswordRegex_0.html", "methodName": "TryMatchAtCurrentPosition(System.ReadOnlySpan\u00601\u003CSystem.Char\u003E)", "methodShortName": "TryMatchAtCurrentPosition(...)", "fileIndex": 0, "line": 165,
+    "metrics": [
+      { "value": 86, "exceeded": true },
+      { "value": 38, "exceeded": true },
+    ]},
+  {
+    "assembly": "RoomieSync.Services", "class": "RoomieSync.Services.Expenses.ExpenseService", "reportPath": "RoomieSync.Services_ExpenseService.html", "methodName": "Validate(RoomieSync.Core.Abstractions.Services.NewExpenseRequest)", "methodShortName": "Validate(...)", "fileIndex": 0, "line": 39,
+    "metrics": [
+      { "value": 68, "exceeded": true },
+      { "value": 68, "exceeded": true },
+    ]},
+  {
+    "assembly": "RoomieSync.Services", "class": "RoomieSync.Services.Receipts.ReceiptValidationService", "reportPath": "RoomieSync.Services_ReceiptValidationService.html", "methodName": "ValidateReceipt(RoomieSync.Core.Models.ParsedReceipt)", "methodShortName": "ValidateReceipt(...)", "fileIndex": 0, "line": 11,
+    "metrics": [
+      { "value": 44, "exceeded": true },
+      { "value": 42, "exceeded": true },
+    ]},
+  {
+    "assembly": "RoomieSync.Services", "class": "RoomieSync.Services.Auth.AuthService", "reportPath": "RoomieSync.Services_AuthService.html", "methodName": "LoginAsync()", "methodShortName": "LoginAsync()", "fileIndex": 0, "line": 45,
     "metrics": [
       { "value": 36, "exceeded": true },
       { "value": 36, "exceeded": true },
     ]},
   {
-    "assembly": "RoomieSync.Services", "class": "RoomieSync.Services.Households.HouseholdService", "reportPath": "RoomieSync.Services_HouseholdService.html", "methodName": "CreateHouseholdAsync()", "methodShortName": "CreateHouseholdAsync()", "fileIndex": 0, "line": 27,
-    "metrics": [
-      { "value": 36, "exceeded": true },
-      { "value": 36, "exceeded": true },
-    ]},
-  {
-    "assembly": "RoomieSync.Services", "class": "RoomieSync.Services.Receipts.GeminiReceiptParser", "reportPath": "RoomieSync.Services_GeminiReceiptParser.html", "methodName": "ParseJson(System.String)", "methodShortName": "ParseJson(...)", "fileIndex": 0, "line": 67,
+    "assembly": "RoomieSync.Core", "class": "RoomieSync.Core.Common.InputValidator", "reportPath": "RoomieSync.Core_InputValidator.html", "methodName": "TryNormalizeEmail(System.String,System.String\u0026,System.String\u0026)", "methodShortName": "TryNormalizeEmail(...)", "fileIndex": 0, "line": 137,
     "metrics": [
       { "value": 32, "exceeded": true },
       { "value": 32, "exceeded": true },
     ]},
   {
-    "assembly": "RoomieSync.Services", "class": "RoomieSync.Services.Expenses.ExpenseService", "reportPath": "RoomieSync.Services_ExpenseService.html", "methodName": "Validate(RoomieSync.Core.Abstractions.Services.NewExpenseRequest)", "methodShortName": "Validate(...)", "fileIndex": 0, "line": 23,
+    "assembly": "RoomieSync.Services", "class": "RoomieSync.Services.Receipts.GeminiReceiptParser", "reportPath": "RoomieSync.Services_GeminiReceiptParser.html", "methodName": "ParseJson(System.String)", "methodShortName": "ParseJson(...)", "fileIndex": 0, "line": 97,
+    "metrics": [
+      { "value": 32, "exceeded": true },
+      { "value": 32, "exceeded": true },
+    ]},
+  {
+    "assembly": "RoomieSync.Services", "class": "RoomieSync.Services.Export.ExportService", "reportPath": "RoomieSync.Services_ExportService.html", "methodName": "ValidateExpenseRows(System.Collections.Generic.IEnumerable\u00601\u003CRoomieSync.Core.Abstractions.Services.ReportRow\u003E)", "methodShortName": "ValidateExpenseRows(...)", "fileIndex": 0, "line": 96,
+    "metrics": [
+      { "value": 31, "exceeded": true },
+      { "value": 24, "exceeded": true },
+    ]},
+  {
+    "assembly": "RoomieSync.Services", "class": "RoomieSync.Services.Maintenance.BackupService", "reportPath": "RoomieSync.Services_BackupService.html", "methodName": "RestoreBackupAsync()", "methodShortName": "RestoreBackupAsync()", "fileIndex": 0, "line": 70,
+    "metrics": [
+      { "value": 30, "exceeded": false },
+      { "value": 30, "exceeded": true },
+    ]},
+  {
+    "assembly": "RoomieSync.Core", "class": "RoomieSync.Core.Common.InputValidator", "reportPath": "RoomieSync.Core_InputValidator.html", "methodName": "HasValidImageSignature(System.ReadOnlySpan\u00601\u003CSystem.Byte\u003E,System.String)", "methodShortName": "HasValidImageSignature(...)", "fileIndex": 0, "line": 321,
     "metrics": [
       { "value": 28, "exceeded": false },
       { "value": 28, "exceeded": true },
     ]},
   {
-    "assembly": "RoomieSync.Services", "class": "RoomieSync.Services.Auth.AuthService", "reportPath": "RoomieSync.Services_AuthService.html", "methodName": "SetCredentialsAsync()", "methodShortName": "SetCredentialsAsync()", "fileIndex": 0, "line": 113,
+    "assembly": "RoomieSync.Data", "class": "RoomieSync.Data.Seed.DemoDataSeeder", "reportPath": "RoomieSync.Data_DemoDataSeeder.html", "methodName": "SeedAsync()", "methodShortName": "SeedAsync()", "fileIndex": 0, "line": 33,
     "metrics": [
-      { "value": 26, "exceeded": false },
-      { "value": 26, "exceeded": true },
+      { "value": 28, "exceeded": false },
+      { "value": 28, "exceeded": true },
     ]},
   {
-    "assembly": "RoomieSync.Services", "class": "RoomieSync.Services.Maintenance.BackupService", "reportPath": "RoomieSync.Services_BackupService.html", "methodName": "RestoreBackupAsync()", "methodShortName": "RestoreBackupAsync()", "fileIndex": 0, "line": 57,
-    "metrics": [
-      { "value": 26, "exceeded": false },
-      { "value": 26, "exceeded": true },
-    ]},
-  {
-    "assembly": "RoomieSync.Data", "class": "RoomieSync.Data.Seed.DemoDataSeeder", "reportPath": "RoomieSync.Data_DemoDataSeeder.html", "methodName": "SeedAsync()", "methodShortName": "SeedAsync()", "fileIndex": 0, "line": 23,
+    "assembly": "RoomieSync.Services", "class": "RoomieSync.Services.Expenses.ExpenseService", "reportPath": "RoomieSync.Services_ExpenseService.html", "methodName": "RequestOrApproveDeleteAsync()", "methodShortName": "RequestOrApproveDeleteAsync()", "fileIndex": 0, "line": 207,
     "metrics": [
       { "value": 24, "exceeded": false },
       { "value": 24, "exceeded": true },
     ]},
   {
-    "assembly": "RoomieSync.Services", "class": "RoomieSync.Services.Receipts.ReceiptValidationService", "reportPath": "RoomieSync.Services_ReceiptValidationService.html", "methodName": "ValidateReceipt(RoomieSync.Core.Models.ParsedReceipt)", "methodShortName": "ValidateReceipt(...)", "fileIndex": 0, "line": 10,
+    "assembly": "RoomieSync.Core", "class": "RoomieSync.Core.Common.InputValidator", "reportPath": "RoomieSync.Core_InputValidator.html", "methodName": "IsAllowedHouseholdNameChar(System.Char)", "methodShortName": "IsAllowedHouseholdNameChar(...)", "fileIndex": 0, "line": 339,
+    "metrics": [
+      { "value": 23, "exceeded": false },
+      { "value": 23, "exceeded": true },
+    ]},
+  {
+    "assembly": "RoomieSync.Services", "class": "RoomieSync.Services.Expenses.SplitCalculator", "reportPath": "RoomieSync.Services_SplitCalculator.html", "methodName": "Calculate(System.Decimal,RoomieSync.Core.Models.SplitMethod,System.Collections.Generic.IReadOnlyList\u00601\u003CRoomieSync.Core.Abstractions.Services.ShareInput\u003E)", "methodShortName": "Calculate(...)", "fileIndex": 0, "line": 11,
     "metrics": [
       { "value": 22, "exceeded": false },
       { "value": 22, "exceeded": true },
     ]},
   {
-    "assembly": "RoomieSync.Services", "class": "RoomieSync.Services.Balances.BalanceService", "reportPath": "RoomieSync.Services_BalanceService.html", "methodName": "InitiateOrConfirmSettlementAsync()", "methodShortName": "InitiateOrConfirmSettlementAsync()", "fileIndex": 0, "line": 36,
+    "assembly": "RoomieSync.Services", "class": "RoomieSync.Services.Maintenance.ReceiptStorageService", "reportPath": "RoomieSync.Services_ReceiptStorageService.html", "methodName": "SaveReceiptImageAsync()", "methodShortName": "SaveReceiptImageAsync()", "fileIndex": 0, "line": 290,
     "metrics": [
-      { "value": 20, "exceeded": false },
-      { "value": 20, "exceeded": true },
+      { "value": 22, "exceeded": false },
+      { "value": 22, "exceeded": true },
     ]},
   {
-    "assembly": "RoomieSync.Services", "class": "RoomieSync.Services.Expenses.ExpenseService", "reportPath": "RoomieSync.Services_ExpenseService.html", "methodName": "RequestOrApproveDeleteAsync()", "methodShortName": "RequestOrApproveDeleteAsync()", "fileIndex": 0, "line": 101,
+    "assembly": "RoomieSync.Services", "class": "RoomieSync.Services.Auth.AuthService", "reportPath": "RoomieSync.Services_AuthService.html", "methodName": "SetCredentialsAsync()", "methodShortName": "SetCredentialsAsync()", "fileIndex": 0, "line": 141,
     "metrics": [
-      { "value": 20, "exceeded": false },
-      { "value": 20, "exceeded": true },
+      { "value": 18, "exceeded": false },
+      { "value": 18, "exceeded": true },
     ]},
   {
-    "assembly": "RoomieSync.Services", "class": "RoomieSync.Services.Export.SimplePdfWriter", "reportPath": "RoomieSync.Services_SimplePdfWriter.html", "methodName": "Escape(System.String)", "methodShortName": "Escape(...)", "fileIndex": 0, "line": 121,
+    "assembly": "RoomieSync.Services", "class": "RoomieSync.Services.Balances.DebtSimplifier", "reportPath": "RoomieSync.Services_DebtSimplifier.html", "methodName": "Simplify(System.Collections.Generic.IEnumerable\u00601\u003CRoomieSync.Core.Models.MemberBalance\u003E)", "methodShortName": "Simplify(...)", "fileIndex": 0, "line": 11,
+    "metrics": [
+      { "value": 18, "exceeded": false },
+      { "value": 18, "exceeded": true },
+    ]},
+  {
+    "assembly": "RoomieSync.Core", "class": "RoomieSync.Core.Common.InputValidator", "reportPath": "RoomieSync.Core_InputValidator.html", "methodName": "ValidatePassword(System.String)", "methodShortName": "ValidatePassword(...)", "fileIndex": 0, "line": 198,
     "metrics": [
       { "value": 16, "exceeded": false },
       { "value": 16, "exceeded": true },
     ]},
   {
-    "assembly": "RoomieSync.Services", "class": "RoomieSync.Services.Notifications.NotificationService", "reportPath": "RoomieSync.Services_NotificationService.html", "methodName": "CheckOverdueChoresAsync()", "methodShortName": "CheckOverdueChoresAsync()", "fileIndex": 0, "line": 38,
+    "assembly": "RoomieSync.Core", "class": "RoomieSync.Core.Common.InputValidator", "reportPath": "RoomieSync.Core_InputValidator.html", "methodName": "ValidateFilePathWithExtension(System.String,System.String)", "methodShortName": "ValidateFilePathWithExtension(...)", "fileIndex": 0, "line": 299,
+    "metrics": [
+      { "value": 17, "exceeded": false },
+      { "value": 16, "exceeded": true },
+    ]},
+  {
+    "assembly": "RoomieSync.Core", "class": "RoomieSync.Core.Security.Pbkdf2PasswordHasher", "reportPath": "RoomieSync.Core_Pbkdf2PasswordHasher.html", "methodName": "Verify(System.String,System.String,System.String)", "methodShortName": "Verify(...)", "fileIndex": 0, "line": 25,
+    "metrics": [
+      { "value": 16, "exceeded": false },
+      { "value": 16, "exceeded": true },
+    ]},
+  {
+    "assembly": "RoomieSync.Services", "class": "RoomieSync.Services.Export.ExportService", "reportPath": "RoomieSync.Services_ExportService.html", "methodName": "Csv(System.String)", "methodShortName": "Csv(...)", "fileIndex": 0, "line": 136,
+    "metrics": [
+      { "value": 16, "exceeded": false },
+      { "value": 16, "exceeded": true },
+    ]},
+  {
+    "assembly": "RoomieSync.Services", "class": "RoomieSync.Services.Households.HouseholdService", "reportPath": "RoomieSync.Services_HouseholdService.html", "methodName": "CreateHouseholdAsync()", "methodShortName": "CreateHouseholdAsync()", "fileIndex": 0, "line": 33,
+    "metrics": [
+      { "value": 16, "exceeded": false },
+      { "value": 16, "exceeded": true },
+    ]},
+  {
+    "assembly": "RoomieSync.Services", "class": "RoomieSync.Services.Notifications.NotificationService", "reportPath": "RoomieSync.Services_NotificationService.html", "methodName": "CheckOverdueChoresAsync()", "methodShortName": "CheckOverdueChoresAsync()", "fileIndex": 0, "line": 54,
     "metrics": [
       { "value": 16, "exceeded": false },
       { "value": 16, "exceeded": true },
