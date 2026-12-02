@@ -8,6 +8,8 @@ namespace RoomieSync.App.ViewModels;
 
 public abstract partial class ViewModelBase : ObservableObject
 {
+    public const string UnexpectedErrorMessage = "The operation could not be completed for technical reasons. Please try again later.";
+
     [ObservableProperty]
     private bool _isBusy;
 
@@ -31,7 +33,7 @@ public abstract partial class ViewModelBase : ObservableObject
         catch (Exception ex)
         {
             Logger.LogError(ex, "Unexpected error in {ViewModel}", GetType().Name);
-            toast?.Show("Something went wrong: " + ex.Message, ToastKind.Error);
+            toast?.Show(UnexpectedErrorMessage, ToastKind.Error);
         }
         finally
         {

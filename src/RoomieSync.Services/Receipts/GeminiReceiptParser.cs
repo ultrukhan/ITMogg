@@ -5,6 +5,7 @@ using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using RoomieSync.Core.Abstractions.Services;
+using RoomieSync.Core.Common;
 using RoomieSync.Core.Models;
 
 namespace RoomieSync.Services.Receipts;
@@ -25,8 +26,9 @@ public sealed class GeminiReceiptParser(HttpClient http, GeminiOptions options, 
         var key = options.ResolveApiKey();
         if (string.IsNullOrWhiteSpace(key))
         {
-            _log.LogError("Receipt recognition is impossible: Gemini API key is not configured");
-            throw new ReceiptParseException("Gemini API key is not configured.");
+            var exception = new ReceiptParseException("Gemini API key is not configured.");
+            _log.LogError(exception, "Receipt recognition is impossible: Gemini API key is not configured");
+            throw exception;
         }
 
         _log.LogInformation("Sending receipt {File} ({Bytes} bytes, {Mime}) to Gemini model {Model}",
@@ -60,7 +62,6 @@ public sealed class GeminiReceiptParser(HttpClient http, GeminiOptions options, 
             using var response = await http.SendAsync(request, cts.Token);
             if (!response.IsSuccessStatusCode)
             {
-                _log.LogError("Gemini API returned HTTP {Status} after {Elapsed} ms", (int)response.StatusCode, sw.ElapsedMilliseconds);
                 throw new ReceiptParseException($"Gemini API returned {(int)response.StatusCode}.");
             }
 
@@ -73,10 +74,17 @@ public sealed class GeminiReceiptParser(HttpClient http, GeminiOptions options, 
         }
         catch (OperationCanceledException) when (!ct.IsCancellationRequested)
         {
-            _log.LogWarning("Gemini did not answer within {Timeout} s, user is switched to manual entry", options.TimeoutSeconds);
-            throw new ReceiptParseException($"Receipt recognition took longer than {options.TimeoutSeconds} seconds.", isTimeout: true);
+            var exception = new ReceiptParseException(
+                $"Receipt recognition took longer than {options.TimeoutSeconds} seconds.", isTimeout: true);
+            _log.LogWarning(exception, "Gemini did not answer within {Timeout} s; switching to manual entry",
+                options.TimeoutSeconds);
+            throw exception;
         }
-        catch (ReceiptParseException) { throw; }
+        catch (ReceiptParseException ex)
+        {
+            _log.LogError(ex, "Gemini receipt recognition failed after {Elapsed} ms", sw.ElapsedMilliseconds);
+            throw;
+        }
         catch (Exception ex)
         {
             _log.LogError(ex, "Could not recognize the receipt after {Elapsed} ms", sw.ElapsedMilliseconds);

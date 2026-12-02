@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
+using RoomieSync.App.ViewModels;
 using RoomieSync.App.Logging;
 using RoomieSync.Core.Common;
 
@@ -43,7 +44,7 @@ public abstract partial class DialogViewModel : ObservableObject
         catch (Exception ex)
         {
             AppLogging.CreateLogger(GetType()).LogError(ex, "Unexpected error in dialog {Dialog}", GetType().Name);
-            Error = ex.Message;
+            Error = ViewModelBase.UnexpectedErrorMessage;
         }
         finally
         {

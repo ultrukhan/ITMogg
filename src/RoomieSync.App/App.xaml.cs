@@ -10,6 +10,7 @@ using RoomieSync.App.Services;
 using RoomieSync.App.ViewModels;
 using RoomieSync.App.ViewModels.Pages;
 using RoomieSync.Core.Abstractions.Services;
+using RoomieSync.Core.Common;
 using RoomieSync.Data;
 using RoomieSync.Services;
 
@@ -65,7 +66,7 @@ public partial class App : Application
         catch (Exception ex)
         {
             _log.LogCritical(ex, "Could not initialize data storage, application will close");
-            MessageBox.Show(Loc.Format("S.App.DataError", ex.Message), "RoomieSync", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(ViewModelBase.UnexpectedErrorMessage, "RoomieSync", MessageBoxButton.OK, MessageBoxImage.Error);
             Shutdown(1);
         }
     }
@@ -81,7 +82,7 @@ public partial class App : Application
         DispatcherUnhandledException += (_, args) =>
         {
             _log.LogError(args.Exception, "Unhandled UI exception");
-            MessageBox.Show(args.Exception.Message, "RoomieSync", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(ViewModelBase.UnexpectedErrorMessage, "RoomieSync", MessageBoxButton.OK, MessageBoxImage.Error);
             args.Handled = true;
         };
 

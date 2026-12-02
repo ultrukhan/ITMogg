@@ -51,6 +51,7 @@ public sealed partial class CreateHouseholdViewModel : ViewModelBase
 		{
 			Logger.LogWarning(ex, "Could not check whether a household already exists");
 			CanGoBack = true;
+			ErrorMessage = UnexpectedErrorMessage;
 		}
 	}
 
@@ -95,11 +96,15 @@ public sealed partial class CreateHouseholdViewModel : ViewModelBase
 			AdminPassword = ConfirmPassword = string.Empty;
 			await _navigator.ShowShellAsync();
 		}
+		catch (DomainException ex)
+		{
+			Logger.LogWarning("Household creation rejected: {Reason}", ex.Message);
+			ErrorMessage = ex.Message;
+		}
 		catch (Exception ex)
 		{
-			if (ex is DomainException) Logger.LogWarning("Household creation rejected: {Reason}", ex.Message);
-			else Logger.LogError(ex, "Household creation failed");
-			ErrorMessage = ex.Message;
+			Logger.LogError(ex, "Household creation failed");
+			ErrorMessage = UnexpectedErrorMessage;
 		}
 		finally
 		{

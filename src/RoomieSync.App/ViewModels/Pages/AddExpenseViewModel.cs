@@ -272,10 +272,10 @@ public sealed partial class AddExpenseViewModel : PageViewModel
             ReceiptError = (ex.IsTimeout ? Loc.Get("S.AddExpense.ScanTimeout") : Loc.Get("S.AddExpense.ScanFailed")) + " " + Loc.Get("S.AddExpense.EnterManually");
             IsScanMode = false;
         }
-        catch (IOException ex)
+        catch (Exception ex)
         {
-            Logger.LogError(ex, "Could not read the receipt image file");
-            ReceiptError = ex.Message;
+            Logger.LogError(ex, "Could not read or process the receipt image file");
+            ReceiptError = UnexpectedErrorMessage;
             IsScanMode = false;
         }
         finally

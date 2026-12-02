@@ -99,7 +99,11 @@ public sealed partial class ShellViewModel : ViewModelBase
         if (_session.CurrentHousehold is { } h)
         {
             try { await _notifications.CheckOverdueChoresAsync(h.Id); }
-            catch (Exception ex) { Logger.LogWarning(ex, "Could not check overdue chores for household {HouseholdId}", h.Id); }
+            catch (Exception ex)
+            {
+                Logger.LogWarning(ex, "Could not check overdue chores for household {HouseholdId}", h.Id);
+                _toast.Show(UnexpectedErrorMessage, ToastKind.Error);
+            }
         }
         await LoadNotificationsAsync();
         await Navigation.NavigateToAsync<DashboardViewModel>();
