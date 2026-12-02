@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using RoomieSync.Core.Abstractions.Services;
+using RoomieSync.Core.Common;
 using RoomieSync.Core.Models;
 
 namespace RoomieSync.Services.Receipts;
@@ -11,6 +12,8 @@ public sealed class MockReceiptParser(GeminiOptions options, IClock clock, ILogg
 
     public async Task<ParsedReceipt> ParseReceiptAsync(byte[] image, string mimeType, string? fileName = null, CancellationToken ct = default)
     {
+        InputValidator.ValidateReceiptPayload(image, mimeType);
+
         var name = (fileName ?? string.Empty).ToLowerInvariant();
         _log.LogInformation("Mock receipt parser used for {File} ({Bytes} bytes): Gemini key is not configured or UseMock=true",
             Logging.LogSanitizer.FileName(fileName), image.Length);
