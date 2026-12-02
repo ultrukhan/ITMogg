@@ -1,4 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using Microsoft.Extensions.Logging;
+using RoomieSync.App.Logging;
 using RoomieSync.App.Services;
 using RoomieSync.Core.Common;
 
@@ -6,8 +8,14 @@ namespace RoomieSync.App.ViewModels;
 
 public abstract partial class ViewModelBase : ObservableObject
 {
+    public const string UnexpectedErrorMessage = "The operation could not be completed for technical reasons. Please try again later.";
+
     [ObservableProperty]
     private bool _isBusy;
+
+    private ILogger? _logger;
+
+    protected ILogger Logger => _logger ??= AppLogging.CreateLogger(GetType());
 
     
     protected async Task RunAsync(Func<Task> action, IToastService? toast = null)
@@ -19,12 +27,13 @@ public abstract partial class ViewModelBase : ObservableObject
         }
         catch (DomainException ex)
         {
+            Logger.LogWarning("Operation rejected: {Reason}", ex.Message);
             toast?.Show(ex.Message, ToastKind.Error);
         }
         catch (Exception ex)
         {
-            toast?.Show("Something went wrong: " + ex.Message, ToastKind.Error);
-            System.Diagnostics.Debug.WriteLine(ex);
+            Logger.LogError(ex, "Unexpected error in {ViewModel}", GetType().Name);
+            toast?.Show(UnexpectedErrorMessage, ToastKind.Error);
         }
         finally
         {

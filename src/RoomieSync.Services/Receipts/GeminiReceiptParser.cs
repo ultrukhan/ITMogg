@@ -1,13 +1,19 @@
+using System.Diagnostics;
 using System.Globalization;
 using System.Net.Http.Json;
 using System.Text.Json;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using RoomieSync.Core.Abstractions.Services;
+using RoomieSync.Core.Common;
 using RoomieSync.Core.Models;
 
 namespace RoomieSync.Services.Receipts;
 
-public sealed class GeminiReceiptParser(HttpClient http, GeminiOptions options) : IReceiptParser
+public sealed class GeminiReceiptParser(HttpClient http, GeminiOptions options, ILogger<GeminiReceiptParser>? logger = null) : IReceiptParser
 {
+    private readonly ILogger _log = logger ?? NullLogger<GeminiReceiptParser>.Instance;
+
     private const string Prompt = """
         You are a receipt parser. Extract data from this receipt photo and answer ONLY with JSON:
         {"merchant": string|null, "date": "yyyy-MM-dd"|null, "total": number|null,
@@ -18,7 +24,16 @@ public sealed class GeminiReceiptParser(HttpClient http, GeminiOptions options) 
     public async Task<ParsedReceipt> ParseReceiptAsync(byte[] image, string mimeType, string? fileName = null, CancellationToken ct = default)
     {
         var key = options.ResolveApiKey();
-        if (string.IsNullOrWhiteSpace(key)) throw new ReceiptParseException("Gemini API key is not configured.");
+        if (string.IsNullOrWhiteSpace(key))
+        {
+            var exception = new ReceiptParseException("Gemini API key is not configured.");
+            _log.LogError(exception, "Receipt recognition is impossible: Gemini API key is not configured");
+            throw exception;
+        }
+
+        _log.LogInformation("Sending receipt {File} ({Bytes} bytes, {Mime}) to Gemini model {Model}",
+            Logging.LogSanitizer.FileName(fileName), image.Length, mimeType, options.Model);
+        var sw = Stopwatch.StartNew();
 
         using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
         cts.CancelAfter(TimeSpan.FromSeconds(options.TimeoutSeconds));
@@ -46,19 +61,33 @@ public sealed class GeminiReceiptParser(HttpClient http, GeminiOptions options) 
             request.Headers.Add("x-goog-api-key", key);
             using var response = await http.SendAsync(request, cts.Token);
             if (!response.IsSuccessStatusCode)
+            {
                 throw new ReceiptParseException($"Gemini API returned {(int)response.StatusCode}.");
+            }
 
             using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync(cts.Token));
             var text = doc.RootElement.GetProperty("candidates")[0].GetProperty("content").GetProperty("parts")[0].GetProperty("text").GetString();
-            return ParseJson(text ?? "{}");
+            var parsed = ParseJson(text ?? "{}");
+            _log.LogInformation("Receipt recognized in {Elapsed} ms: {Items} item(s), total {Total}",
+                sw.ElapsedMilliseconds, parsed.Items.Count, parsed.Total);
+            return parsed;
         }
         catch (OperationCanceledException) when (!ct.IsCancellationRequested)
         {
-            throw new ReceiptParseException($"Receipt recognition took longer than {options.TimeoutSeconds} seconds.", isTimeout: true);
+            var exception = new ReceiptParseException(
+                $"Receipt recognition took longer than {options.TimeoutSeconds} seconds.", isTimeout: true);
+            _log.LogWarning(exception, "Gemini did not answer within {Timeout} s; switching to manual entry",
+                options.TimeoutSeconds);
+            throw exception;
         }
-        catch (ReceiptParseException) { throw; }
+        catch (ReceiptParseException ex)
+        {
+            _log.LogError(ex, "Gemini receipt recognition failed after {Elapsed} ms", sw.ElapsedMilliseconds);
+            throw;
+        }
         catch (Exception ex)
         {
+            _log.LogError(ex, "Could not recognize the receipt after {Elapsed} ms", sw.ElapsedMilliseconds);
             throw new ReceiptParseException("Could not recognize the receipt.", inner: ex);
         }
     }
