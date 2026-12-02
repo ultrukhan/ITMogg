@@ -2,13 +2,13 @@ using System.Text.RegularExpressions;
 
 namespace RoomieSync.Services.Logging;
 
-public static partial class LogSanitizer
+public static class LogSanitizer
 {
-    [GeneratedRegex(@"(?i)(Password|Pwd)\s*=\s*[^;""'\r\n]*")]
-    private static partial Regex ConnectionPasswordRegex();
+    private static readonly Regex ConnectionPasswordRegex =
+        new(@"(?i)(Password|Pwd)\s*=\s*[^;""'\r\n]*", RegexOptions.Compiled);
 
-    [GeneratedRegex(@"AIza[0-9A-Za-z\-_]{10,}")]
-    private static partial Regex GoogleApiKeyRegex();
+    private static readonly Regex GoogleApiKeyRegex =
+        new(@"AIza[0-9A-Za-z\-_]{10,}", RegexOptions.Compiled);
 
     public static string MaskEmail(string? email)
     {
@@ -25,13 +25,13 @@ public static partial class LogSanitizer
     public static string MaskConnectionString(string? connectionString)
     {
         if (string.IsNullOrWhiteSpace(connectionString)) return "(empty)";
-        return ConnectionPasswordRegex().Replace(connectionString, "$1=***");
+        return ConnectionPasswordRegex.Replace(connectionString, "$1=***");
     }
 
     public static string RedactSecrets(string? text)
     {
         if (string.IsNullOrWhiteSpace(text)) return string.Empty;
-        var masked = ConnectionPasswordRegex().Replace(text, "$1=***");
-        return GoogleApiKeyRegex().Replace(masked, "AIza***");
+        var masked = ConnectionPasswordRegex.Replace(text, "$1=***");
+        return GoogleApiKeyRegex.Replace(masked, "AIza***");
     }
 }
