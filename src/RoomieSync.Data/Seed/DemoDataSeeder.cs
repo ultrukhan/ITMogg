@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using RoomieSync.Core.Abstractions.Repositories;
 using RoomieSync.Core.Abstractions.Services;
 using RoomieSync.Core.Common;
@@ -14,9 +15,17 @@ public sealed class DemoDataSeeder(
     IChoreRepository chores,
     INotificationRepository notifications,
     IPasswordHasher hasher,
-    IClock clock)
+    IClock clock,
+    DataOptions? dataOptions = null)
 {
-    public const string DemoPassword = "Demo1234!";
+    private static readonly Lazy<string> EphemeralDemoPassword = new(() =>
+        $"Rm!{Convert.ToHexString(RandomNumberGenerator.GetBytes(6))}a1");
+
+    public static string DemoPassword =>
+        Environment.GetEnvironmentVariable("ROOMIESYNC_DEMO_PASSWORD") is { Length: > 0 } env
+            ? env
+            : EphemeralDemoPassword.Value;
+
     public const string DemoAdminEmail = "maya@roomiesync.app";
 
     public async Task SeedAsync(CancellationToken ct = default)
@@ -34,10 +43,13 @@ public sealed class DemoDataSeeder(
         var sam = NewMember(home, "Sam Carter", MemberRole.Member, "#2E9E5B", 2);
         var leo = NewMember(home, "Leo Novak", MemberRole.Member, "#8B5CF6", 3);
         var all = new[] { maya, jake, sam, leo };
+        var seedPassword = !string.IsNullOrWhiteSpace(dataOptions?.DemoPassword)
+            ? dataOptions.DemoPassword
+            : DemoPassword;
         foreach (var m in all)
         {
             await members.AddAsync(m, ct);
-            var (hash, salt) = hasher.Hash(DemoPassword);
+            var (hash, salt) = hasher.Hash(seedPassword);
             await accounts.AddAsync(new UserAccount
             {
                 MemberId = m.Id,

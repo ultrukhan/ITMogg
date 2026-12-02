@@ -12,6 +12,20 @@ public sealed class GeminiOptions
 
     public bool UseMock { get; set; }
 
-    public string? ResolveApiKey() =>
-        !string.IsNullOrWhiteSpace(ApiKey) ? ApiKey : Environment.GetEnvironmentVariable("GEMINI_API_KEY");
+    public string? ResolveApiKey()
+    {
+        var candidate = !string.IsNullOrWhiteSpace(ApiKey)
+            ? ApiKey
+            : Environment.GetEnvironmentVariable("GEMINI_API_KEY");
+        return IsConfiguredKey(candidate) ? candidate!.Trim() : null;
+    }
+
+    private static bool IsConfiguredKey(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value)) return false;
+        var trimmed = value.Trim();
+        return !trimmed.StartsWith("YOUR_", StringComparison.OrdinalIgnoreCase)
+               && !trimmed.Equals("CHANGE_ME", StringComparison.OrdinalIgnoreCase)
+               && !(trimmed.StartsWith('<') && trimmed.EndsWith('>'));
+    }
 }

@@ -20,6 +20,9 @@ public sealed class DataOptions
 
     /// <summary>Заповнювати порожню базу демо-даними з мокапів.</summary>
     public bool SeedDemoData { get; set; } = true;
+
+    /// <summary>Необов'язковий пароль для демо-акаунтів (за замовчуванням береться з ROOMIESYNC_DEMO_PASSWORD або генерується).</summary>
+    public string? DemoPassword { get; set; }
 }
 
 public static class DataServiceCollectionExtensions
@@ -35,7 +38,7 @@ public static class DataServiceCollectionExtensions
 
         if (options.Provider == DataProvider.Postgres)
         {
-            var cs = configuration.GetConnectionString("RoomieSync") ?? string.Empty;
+            var cs = ResolveConnectionString(configuration);
             services.AddSingleton<IDbConnectionFactory>(_ => new NpgsqlConnectionFactory(cs));
             services.AddSingleton<DatabaseInitializer>();
             services.AddLoggedSingleton<IHouseholdRepository, PgHouseholdRepository>();
@@ -79,6 +82,15 @@ public static class DataServiceCollectionExtensions
                 provider.GetRequiredService<TImplementation>(), logException);
         });
         return services;
+    }
+
+    internal static string ResolveConnectionString(IConfiguration configuration, Func<string, string?>? getEnv = null)
+    {
+        var cs = configuration.GetConnectionString("RoomieSync");
+        if (!string.IsNullOrWhiteSpace(cs))
+            return cs;
+
+        return (getEnv ?? Environment.GetEnvironmentVariable)("ROOMIESYNC_CONNECTION_STRING") ?? string.Empty;
     }
 
     /// <summary>Викликається один раз при старті: створює схему (для Postgres) і, за потреби, демо-дані.</summary>
