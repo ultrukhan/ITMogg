@@ -36,3 +36,4 @@ Roommates and shared-household members constantly disagree about who owes what f
 - **CI/CD:** GitHub Actions — build & test on every PR
 - **Workflow:** Feature branches + PR review before merge to main
 - **Logging:** Serilog via `ILogger<T>`, levels Debug → Fatal, daily / errors-only / per-session log files in `%LOCALAPPDATA%\RoomieSync\logs` (see [doc/sprint8/logging.md](doc/sprint8/logging.md))
+- **Security & Secrets:** Secrets hygiene and security risk review (see [doc/sprint8/secrets.md](doc/sprint8/secrets.md) and [doc/sprint8/security_review.md](doc/sprint8/security_review.md))
