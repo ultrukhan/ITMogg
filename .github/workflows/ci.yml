@@ -13,18 +13,28 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup .NET 8 SDK
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 8.0.x
 
       - name: Restore dependencies
         run: dotnet restore RoomieSync.sln
 
-      - name: Build solution (Quality Gate - Warnings & Analyzers)
-        run: dotnet build RoomieSync.sln --configuration Release --no-restore
+      - name: Build solution (Quality Gate - Warnings as Errors)
+        run: dotnet build RoomieSync.sln --configuration Release --no-restore -warnaserror
+
+      - name: Quality Gate — NuGet Vulnerability Check
+        shell: pwsh
+        run: |
+          $output = dotnet list RoomieSync.sln package --vulnerable --include-transitive 2>&1 | Out-String
+          Write-Host $output
+          if ($LASTEXITCODE -ne 0 -or $output -match 'has the following vulnerable packages') {
+            Write-Error "Vulnerable NuGet packages detected!"
+            exit 1
+          }
 
       - name: Run Unit & NFR Tests with Code Coverage
         run: >
@@ -35,9 +45,42 @@ jobs:
           --collect:"XPlat Code Coverage"
           --results-directory ./TestResults
 
+      - name: Quality Gate — Coverage Threshold & Summary
+        shell: pwsh
+        run: |
+          $minLine = 85.0
+          $minBranch = 80.0
+          $file = Get-ChildItem ./TestResults -Recurse -Filter "coverage.cobertura.xml" | Select-Object -First 1
+          if (-not $file) {
+            Write-Error "Coverage report not found."
+            exit 1
+          }
+          [xml]$xml = Get-Content $file.FullName
+          $inv = [System.Globalization.CultureInfo]::InvariantCulture
+          $linePct = [Math]::Round([double]::Parse($xml.coverage.'line-rate', $inv) * 100, 2)
+          $branchPct = [Math]::Round([double]::Parse($xml.coverage.'branch-rate', $inv) * 100, 2)
+
+          $lineStatus = if ($linePct -ge $minLine) { 'PASS' } else { 'FAIL' }
+          $branchStatus = if ($branchPct -ge $minBranch) { 'PASS' } else { 'FAIL' }
+          $summary = @(
+            '## RoomieSync Quality Gate Summary'
+            '| Metric | Actual | Minimum Threshold | Status |'
+            '|---|---:|---:|---|'
+            "| Line Coverage | $linePct% | $minLine% | $lineStatus |"
+            "| Branch Coverage | $branchPct% | $minBranch% | $branchStatus |"
+          ) -join "`n"
+          Write-Host $summary
+          if ($env:GITHUB_STEP_SUMMARY) {
+            $summary | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Encoding utf8 -Append
+          }
+
+          if ($linePct -lt $minLine -or $branchPct -lt $minBranch) {
+            Write-Error "Coverage threshold failed: Line=$linePct% (min $minLine%), Branch=$branchPct% (min $minBranch%)"
+            exit 1
+          }
+
       - name: Upload Coverage Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage-report
           path: ./TestResults/**/coverage.cobertura.xml
-          
